@@ -1,7 +1,7 @@
 import { Todo } from "@/models/todo.model";
 import { ITodo } from "@/types/todo.interface";
 
-const API_BASE_URL = "http://localhost:3000";
+const API_BASE_URL = "http://85.31.237.14";
 
 // GET ALL
 export async function fetchTodos(): Promise<ITodo[]> {
@@ -58,8 +58,9 @@ export async function updateTodo(todo: Todo): Promise<Todo> {
     const payload = {
       title: todo.title,
       description: todo.description,
-      completed: todo.completed,
+      isCompleted: todo.isCompleted,
       isImportant: todo.isImportant,
+      dueDate: todo.dueDate,
       createdAt: todo.createdAt,
     };
 

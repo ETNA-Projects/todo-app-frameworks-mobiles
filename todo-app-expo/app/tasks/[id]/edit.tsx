@@ -112,7 +112,7 @@ export default function EditTodoPage() {
               onPress={() => setShowDatePicker(true)}
             >
               <Text style={styles.dateText}>
-                {new Date(todo.createdAt).toLocaleDateString('fr-FR', {
+                {new Date(todo.dueDate).toLocaleDateString('fr-FR', {
                   weekday: 'long',
                   day: 'numeric',
                   month: 'long',
@@ -123,8 +123,8 @@ export default function EditTodoPage() {
             </TouchableOpacity>
 
             <DatePicker
-              value={new Date(todo.createdAt)}
-              onChange={(date) => setTodo({ ...todo, createdAt: date })}
+              value={new Date(todo.dueDate)}
+              onChange={(date) => setTodo({ ...todo, dueDate: date })}
               isVisible={showDatePicker}
               onClose={() => setShowDatePicker(false)}
             />

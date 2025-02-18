@@ -3,6 +3,7 @@ export interface ITodo {
   title: string;
   description: string;
   isImportant: boolean;
-  completed: boolean;
+  isCompleted: boolean;
+  dueDate: Date;
   createdAt: Date;
 }

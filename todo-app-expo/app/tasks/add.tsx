@@ -30,9 +30,10 @@ export default function AddTodoPage() {
       await createTodo({
         title,
         description,
-        completed: false,
+        isCompleted: false,
         isImportant,
-        createdAt: dueDate,
+        dueDate: dueDate,
+        createdAt: new Date(),
       });
       router.replace("/tasks");
     } catch (error) {

@@ -4,7 +4,8 @@ export class Todo {
     public title: string,
     public description: string,
     public isImportant: boolean,
-    public completed: boolean,
+    public isCompleted: boolean,
+    public dueDate: Date,
     public createdAt: Date
   ) { }
 
@@ -14,7 +15,8 @@ export class Todo {
       json.title,
       json.description,
       json.isImportant,
-      json.completed,
+      json.isCompleted,
+      new Date(json.dueDate),
       new Date(json.createdAt)
     );
   }
@@ -24,7 +26,8 @@ export class Todo {
       title: todo.title,
       description: todo.description,
       isImportant: todo.isImportant,
-      completed: todo.completed,
+      isCompleted: todo.isCompleted,
+      dueDate: todo.dueDate ? todo.dueDate.toISOString() : null,
       createdAt: todo.createdAt ? todo.createdAt.toISOString() : null,
     };
   }

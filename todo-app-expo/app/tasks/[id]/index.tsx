@@ -65,7 +65,7 @@ export default function TaskDetailsPage() {
 
   const handleDateChange = (newDate: Date) => {
     if (!todo) return;
-    const updatedTodo: ITodo = { ...todo, createdAt: newDate };
+    const updatedTodo: ITodo = { ...todo, dueDate: newDate };
     setTodo(updatedTodo);
     updateTodo(updatedTodo);
   };
@@ -94,15 +94,15 @@ export default function TaskDetailsPage() {
         <View style={styles.card}>
           <View style={styles.statusBadge}>
             <Feather
-              name={todo.completed ? "check-circle" : "clock"}
+              name={todo.isCompleted ? "check-circle" : "clock"}
               size={16}
-              color={todo.completed ? COLORS.success : COLORS.secondary}
+              color={todo.isCompleted ? COLORS.success : COLORS.secondary}
             />
             <Text style={[
               styles.statusText,
-              { color: todo.completed ? COLORS.success : COLORS.secondary }
+              { color: todo.isCompleted ? COLORS.success : COLORS.secondary }
             ]}>
-              {todo.completed ? " Complétée" : " En cours"}
+              {todo.isCompleted ? " Complétée" : " En cours"}
             </Text>
           </View>
 

@@ -21,9 +21,9 @@ export default function TasksPage() {
   const router = useRouter();
 
   // Tri des tâches
-  const importantTodos = todos.filter(todo => !todo.completed && todo.isImportant);
-  const normalTodos = todos.filter(todo => !todo.completed && !todo.isImportant);
-  const completedTodos = todos.filter(todo => todo.completed);
+  const importantTodos = todos.filter(todo => !todo.isCompleted && todo.isImportant);
+  const normalTodos = todos.filter(todo => !todo.isCompleted && !todo.isImportant);
+  const completedTodos = todos.filter(todo => todo.isCompleted);
 
   useEffect(() => {
     loadTodos();
@@ -40,8 +40,8 @@ export default function TasksPage() {
 
   const handleQuickComplete = async (item: ITodo) => {
     try {
-      const isCompleted: boolean = item.completed ? false : true;
-      await updateTodo({ ...item, completed: isCompleted });
+      const isCompleted: boolean = item.isCompleted ? false : true;
+      await updateTodo({ ...item, isCompleted: isCompleted });
       loadTodos();
     } catch (error) {
       console.error("Error updating todo:", error);
@@ -50,7 +50,7 @@ export default function TasksPage() {
 
   const handleQuickUncomplete = async (item: ITodo) => {
     try {
-      await updateTodo({ ...item, completed: false });
+      await updateTodo({ ...item, isCompleted: false });
       loadTodos();
     } catch (error) {
       console.error("Error updating todo:", error);
@@ -74,16 +74,16 @@ export default function TasksPage() {
         onPress={() => handleQuickComplete(item)}
       >
         <Feather
-          name={item.completed ? "check-square" : "square"}
+          name={item.isCompleted ? "check-square" : "square"}
           size={24}
-          color={item.completed ? COLORS.success : COLORS.secondary}
+          color={item.isCompleted ? COLORS.success : COLORS.secondary}
         />
       </TouchableOpacity>
 
       <View style={styles.todoContent}>
         <Text style={[
           styles.todoTitle,
-          item.completed && styles.completedText
+          item.isCompleted && styles.completedText
         ]}>
           {item.title}
         </Text>
@@ -99,9 +99,9 @@ export default function TasksPage() {
           )}
           <Text style={[
             styles.statusText,
-            { color: item.completed ? COLORS.success : COLORS.secondary }
+            { color: item.isCompleted ? COLORS.success : COLORS.secondary }
           ]}>
-            {item.completed ? "Complétée" : `Échéance: ${new Date(item.createdAt).toLocaleDateString()}`}
+            {item.isCompleted ? "Complétée" : `Échéance: ${new Date(item.dueDate).toLocaleDateString()}`}
           </Text>
         </View>
       </View>
