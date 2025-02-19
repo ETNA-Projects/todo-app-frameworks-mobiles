@@ -34,7 +34,9 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 @Composable
 @Preview
 fun App() {
-    val viewModel = remember { TaskViewModel() }
+    //val viewModel = remember { TaskViewModel() }
+    val viewModel = remember { mutableStateOf(TaskViewModel()) }.value
+
     var isDialogOpen by remember { mutableStateOf(false) }
 
     MaterialTheme {
@@ -57,7 +59,7 @@ fun App() {
             }
         }
 
-        // Modal pour ajouter une tâche
+//         Modal pour ajouter une tâche
         if (isDialogOpen) {
             AddTaskDialog(
                 viewModel = viewModel,
